@@ -85,7 +85,7 @@ int main() {
     cin >> N;
     vector<ll> dp(N+1,INF);
     dp[1] = 0;
-rep(i, N - 1) {
+    rep(i, N - 1) {
         ll l, p;
         cin >> l >> p;
         // i + 1 から l まで降順に回す
