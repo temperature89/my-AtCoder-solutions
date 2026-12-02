@@ -1,5 +1,5 @@
-#define DEBUG true // DEBUG=trueのときデバッグ表示ON
-// #define DEBUG false
+// #define DEBUG true  // DEBUG=trueのときデバッグ表示ON
+#define DEBUG false
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -31,9 +31,8 @@ using LL2 = pair<LL, LL>;
     rep(zzz, X.size()) cin >> X[zzz] >> Y[zzz] >> Z[zzz] >> W[zzz]
 #define DEC(X) rep(zzz, X.size()) X[zzz]--
 
-const ll INF = 2e18; // INF+INFがオーバフローしない程度の大きい値
-void answer(bool res)
-{
+const ll INF = 2e18;  // INF+INFがオーバフローしない程度の大きい値
+void answer(bool res) {
     if (res)
         cout << "Yes\n";
     else
@@ -41,10 +40,8 @@ void answer(bool res)
 }
 
 template <typename T>
-void printV(T A)
-{
-    for (auto a : A)
-    {
+void printV(T A) {
+    for (auto a : A) {
         cout << a << " ";
     }
     cout << endl;
@@ -52,19 +49,16 @@ void printV(T A)
 
 // pairの出力用 (vectorの中にpairが入っている場合などに便利)
 template <typename T, typename U>
-ostream &operator<<(ostream &os, const pair<T, U> &p)
-{
+ostream& operator<<(ostream& os, const pair<T, U>& p) {
     os << "(" << p.first << ", " << p.second << ")";
     return os;
 }
 
 // vectorの出力用
 template <typename T>
-ostream &operator<<(ostream &os, const vector<T> &v)
-{
+ostream& operator<<(ostream& os, const vector<T>& v) {
     os << "[";
-    for (size_t i = 0; i < v.size(); i++)
-    {
+    for (size_t i = 0; i < v.size(); i++) {
         os << v[i] << (i == v.size() - 1 ? "" : " ");
     }
     os << "]";
@@ -72,13 +66,10 @@ ostream &operator<<(ostream &os, const vector<T> &v)
 }
 
 template <typename... Args>
-void dprint(Args... args)
-{
-    if (!DEBUG)
-        return; // デバッグOFF時は何もしない
+void dprint(Args... args) {
+    if (!DEBUG) return; // デバッグOFF時は何もしない
 
-    if constexpr (sizeof...(args) > 0)
-    {
+    if constexpr (sizeof...(args) > 0) {
         int i = 0;
         int size = sizeof...(args);
         // 最後の要素以外は直後に "," を出力する
@@ -87,21 +78,58 @@ void dprint(Args... args)
     cout << endl; // 最後に改行
 }
 
-int main()
-{
+int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     ll N,K;
     cin >> N >> K;
-    vector<ll>A(N);
+    vector<ll> A(N);
     INP(A);
-    ll r = 0;
+    unordered_map<ll,ll> mp;
     ll l = 0;
-    unordered_map<ll,ll>umap;
-    ll size = 0;
+    ll r = 0;
+    ll kind = 0;
     ll ans = 0;
     rep(i,N) {
-        
+        if (kind < K) {
+            if (mp[A[i]] == 0) {
+                r = i;
+                mp[A[i]]++;
+                kind++;
+            } else {
+                r = i;
+                mp[A[i]]++;
+            }
+        } else {
+            if (mp[A[i]] == 0) {
+                r++;
+                kind++;
+                mp[A[i]]++;
+                // dprint("lの更新を開始==================");
+                while (kind > K) {
+                    mp[A[l]]--;
+                    if (mp[A[l]] == 0) {
+                        // dprint("kind--");
+                        kind--;
+                    }
+                    l++;
+                    // for (auto [key, val] : mp) {
+                    //     cout << key << ":" << val << endl;
+                    // }
+                    // dprint(kind);
+                    // cout << "====================" << endl;
+                }
+            } else {
+                r = i;
+                mp[A[i]]++;
+            }
+        }
+        ans = max(ans, r - l + 1);
+        dprint(kind);
+        // for (auto [key, val] : mp) {
+        //     cout << key << ":" << val << endl;
+        // }
+        // cout << "---------------------" << endl;
     }
     cout << ans << endl;
     return 0;
