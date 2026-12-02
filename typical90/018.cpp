@@ -4,6 +4,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 #include <atcoder/all>
+#include <iomanip>
 using namespace atcoder;
 // #include <boost/multiprecision/cpp_int.hpp>  //遅いけど実装が楽になるかも
 
@@ -81,6 +82,18 @@ void dprint(Args... args) {
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    
+    long double PI = 3.14159265358979323846264338;
+    long double T,L,X,Y,Q;
+    cin >> T >> L >> X >> Y >> Q;
+    cout << fixed << setprecision(15);
+    rep(i,Q) {
+        long double E;
+        cin >> E;
+        long double wy = -sin(2 * PI * E / T) * L / 2;
+        long double wz = -cos(2 * PI * E / T) * L / 2 + L / 2;
+
+        long double r = sqrt(X * X + (Y - wy) * (Y - wy));
+        cout << atan(wz / r) / (2 * PI) * 360  << '\n';
+    }
     return 0;
 }
