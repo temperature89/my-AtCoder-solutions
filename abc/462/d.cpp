@@ -31,8 +31,9 @@ using LL2 = pair<LL, LL>;
     rep(zzz, X.size()) cin >> X[zzz] >> Y[zzz] >> Z[zzz] >> W[zzz]
 #define DEC(X) rep(zzz, X.size()) X[zzz]--
 
-const ll INF = 2e18;  // INF+INFがオーバフローしない程度の大きい値
-void answer(bool res) {
+const ll INF = 2e18; // INF+INFがオーバフローしない程度の大きい値
+void answer(bool res)
+{
     if (res)
         cout << "Yes\n";
     else
@@ -40,8 +41,10 @@ void answer(bool res) {
 }
 
 template <typename T>
-void printV(T A) {
-    for (auto a : A) {
+void printV(T A)
+{
+    for (auto a : A)
+    {
         cout << a << " ";
     }
     cout << endl;
@@ -49,16 +52,19 @@ void printV(T A) {
 
 // pairの出力用 (vectorの中にpairが入っている場合などに便利)
 template <typename T, typename U>
-ostream& operator<<(ostream& os, const pair<T, U>& p) {
+ostream &operator<<(ostream &os, const pair<T, U> &p)
+{
     os << "(" << p.first << ", " << p.second << ")";
     return os;
 }
 
 // vectorの出力用
 template <typename T>
-ostream& operator<<(ostream& os, const vector<T>& v) {
+ostream &operator<<(ostream &os, const vector<T> &v)
+{
     os << "[";
-    for (size_t i = 0; i < v.size(); i++) {
+    for (size_t i = 0; i < v.size(); i++)
+    {
         os << v[i] << (i == v.size() - 1 ? "" : " ");
     }
     os << "]";
@@ -66,10 +72,13 @@ ostream& operator<<(ostream& os, const vector<T>& v) {
 }
 
 template <typename... Args>
-void dprint(Args... args) {
-    if (!DEBUG) return; // デバッグOFF時は何もしない
+void dprint(Args... args)
+{
+    if (!DEBUG)
+        return; // デバッグOFF時は何もしない
 
-    if constexpr (sizeof...(args) > 0) {
+    if constexpr (sizeof...(args) > 0)
+    {
         int i = 0;
         int size = sizeof...(args);
         // 最後の要素以外は直後に "," を出力する
@@ -78,33 +87,39 @@ void dprint(Args... args) {
     cout << endl; // 最後に改行
 }
 
-int main() {
+int main()
+{
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    ll N,D;
+    ll N, D;
     cin >> N >> D;
-    ll LIM = 1000005;  // 配列外参照を防ぐため少し余裕を持たせる
+    ll LIM = 1000005; // 配列外参照を防ぐため少し余裕を持たせる
     // ll LIM = 21;  // 配列外参照を防ぐため少し余裕を持たせる
     vector<ll> time(LIM, 0);
 
-    rep(i, N) {
+    rep(i, N)
+    {
         ll s, t;
         cin >> s >> t;
-        s--; t--;
-        if (t - s >= D) {
+        s--;
+        t--;
+        if (t - s >= D)
+        {
             time[s] += 1;
             time[t - D + 1] -= 1;
         }
     }
     ll sum = 0;
-    rep(i,LIM) {
+    rep(i, LIM)
+    {
         sum += time[i];
         time[i] = sum;
     }
     dprint(time);
     ll c = 0;
     ll ans = 0;
-    rep(i, LIM) {
+    rep(i, LIM)
+    {
         c = time[i];
         ans += c * (c - 1) / 2;
     }
