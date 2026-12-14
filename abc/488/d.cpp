@@ -1,5 +1,5 @@
-#define DEBUG true  // DEBUG=trueのときデバッグ表示ON
-// #define DEBUG false
+// #define DEBUG true  // DEBUG=trueのときデバッグ表示ON
+#define DEBUG false
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -86,25 +86,50 @@ int main() {
     vector<ll> P(N);
     INP(P);
     DEC(P);
-    // vector<vector<ll>> to(N,vector<ll>());
-    // rep(i,N) {
-    //     to[P[i]].PB(i);
-    // }
-    ll LIM = 1000;
-    vector<vector<ll>> dp(LIM,vector<ll>(N,0));
-    rep(i,N) {
-        dp[0][i] = 1;
+    ll LOG = 20; // 10^5 < 2^18
+    // dp[i][j] = 街iから2^i回テレポートして到達した町の番号
+    vector<vector<ll>> dp(LOG, vector<ll>(N));
+    rep(j,N) {
+        dp[0][j] = P[j];
     }
-    rep(j,LIM-1) {
-        rep(i,N) {
-            dp[j+1][P[i]] += dp[j][i];
+    /*
+    ・i = 0のとき
+        dp[0][j]...1回移動する
+        dp[0][dp[0][j]]...1回移動先の1回移動先(2回移動)
+
+    ・i = 1のとき
+        dp[1][j]...2回移動する
+        dp[1][dp[1][j]]...2回移動先の2回移動先(4回移動)
+    */
+    rep(i,LOG-1) {
+        rep(j,N) {
+            dp[i + 1][j] = dp[i][dp[i][j]];
         }
     }
+    vector<ll> final_room(N);
+    rep(i,N) {
+        final_room[i] = i;
+    }
+    rep(i,LOG) {
+        if (((N) >> i) & 1LL) {
+            rep(j,N) {
+                final_room[j] = dp[i][final_room[j]];
+            }
+        }
+    }
+    vector<ll> room_num(N,0);
+    rep(i,N) {
+        room_num[final_room[i]]++;
+    }
+
     ll ans = 0;
     rep(i,N) {
-        ll n = dp.back()[i];
+        ll n = room_num[i];
         ans += n * (n - 1) / 2;
     }
+    dprint(dp);
+    dprint(final_room);
     cout << ans << endl;
+
     return 0;
 }
