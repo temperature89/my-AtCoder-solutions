@@ -123,24 +123,45 @@ int main() {
     cin.tie(nullptr);
     ll N,Q;
     cin >> N >> Q;
-    graph.assign(N,-1);
-    seen.assign(N,false);
-    mark.assign(N,0);
-    rep(i,Q) {
+    vector<ll> up(2 * N, -1), down(2 * N, -1);
+    rep(i,N) {
+        up[N + i] = i, down[i] = N + i;
+    }
+    while(Q--) {
         ll c,p;
         cin >> c >> p;
         c--;p--;
-        graph[c] = p;
+        ll d = down[c];
+        down[c] = p;
+        up[p] = c;
+        up[d] = -1;
     }
     rep(i,N) {
-        dfs_f(INF,i);
+        ll x = N + i, ans = 0;
+        while(up[x] != -1) {
+            x = up[x];
+            ans++;
+        }
+        cout << ans << " \n"[i == N - 1];
     }
-    dprint(graph);
-    seen.assign(N,false);
-    rep(i,N) {
-        dfs_s(i,i);
-    }
-    dprint(mark);
+    // graph.assign(N,-1);
+    // seen.assign(N,false);
+    // mark.assign(N,0);
+    // rep(i,Q) {
+    //     ll c,p;
+    //     cin >> c >> p;
+    //     c--;p--;
+    //     graph[c] = p;
+    // }
+    // rep(i,N) {
+    //     dfs_f(INF,i);
+    // }
+    // dprint(graph);
+    // seen.assign(N,false);
+    // rep(i,N) {
+    //     dfs_s(i,i);
+    // }
+    // dprint(mark);
 
     // vector<ll>ans(N,0);
     // rep(i,N){
